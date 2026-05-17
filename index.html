@@ -1,0 +1,1083 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>斗地主离线 PE 评测第一轮报告</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f5f6f8;
+      --surface: #ffffff;
+      --surface-2: #f0f3f6;
+      --text: #171b22;
+      --muted: #5d6674;
+      --line: #d7dce3;
+      --line-strong: #aeb7c4;
+      --green: #087b4f;
+      --green-soft: #e6f5ef;
+      --red: #b23636;
+      --red-soft: #faeaea;
+      --amber: #8a5a00;
+      --amber-soft: #fff3d6;
+      --blue: #1f63a8;
+      --blue-soft: #e7f0fb;
+      --violet: #6447a0;
+      --violet-soft: #f0ebf8;
+      --shadow: 0 1px 2px rgba(21, 28, 38, .08);
+      --radius: 8px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.45;
+    }
+
+    .shell {
+      width: min(1500px, calc(100vw - 36px));
+      margin: 0 auto;
+      padding: 24px 0 42px;
+    }
+
+    header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 360px;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .hero,
+    .meta,
+    section,
+    .callout {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .hero {
+      padding: 22px 24px;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: 30px;
+      line-height: 1.18;
+      letter-spacing: 0;
+    }
+
+    .hero p,
+    .section-head p,
+    .card p,
+    .metric-note,
+    .small {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .hero p {
+      margin: 0;
+      max-width: 920px;
+    }
+
+    .meta {
+      display: grid;
+      gap: 8px;
+      padding: 16px;
+      background: #202a36;
+      color: #f7f8fb;
+      border-color: #151b23;
+    }
+
+    .meta div {
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 8px;
+      font-size: 13px;
+    }
+
+    .meta b {
+      color: #b9c4d2;
+      font-weight: 620;
+    }
+
+    .meta span {
+      min-width: 0;
+      word-break: break-word;
+    }
+
+    .summary {
+      display: grid;
+      grid-template-columns: 1.25fr .75fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .callout {
+      padding: 16px;
+      border-left: 5px solid var(--blue);
+    }
+
+    .callout.warning {
+      border-left-color: var(--amber);
+    }
+
+    .callout h2 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      letter-spacing: 0;
+    }
+
+    .callout p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .verdict-list {
+      display: grid;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .verdict-list div {
+      display: grid;
+      grid-template-columns: 82px 1fr;
+      gap: 10px;
+      align-items: start;
+      font-size: 13px;
+    }
+
+    .verdict-list b {
+      color: #283242;
+    }
+
+    section {
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: flex-start;
+      padding: 16px 18px 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 18px;
+      letter-spacing: 0;
+    }
+
+    .section-head p {
+      margin: 5px 0 0;
+      max-width: 900px;
+    }
+
+    .section-body {
+      padding: 16px 18px 18px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .card {
+      min-width: 0;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+    }
+
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      letter-spacing: 0;
+    }
+
+    .card p {
+      margin: 0;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 22px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      font-size: 12px;
+      line-height: 1.2;
+      white-space: nowrap;
+      background: #eef1f4;
+      color: #344052;
+    }
+
+    .pill.pass {
+      color: var(--green);
+      background: var(--green-soft);
+      border-color: #b9dfcf;
+    }
+
+    .pill.fail {
+      color: var(--red);
+      background: var(--red-soft);
+      border-color: #ecc0c0;
+    }
+
+    .pill.timeout,
+    .pill.warn {
+      color: var(--amber);
+      background: var(--amber-soft);
+      border-color: #edd08a;
+    }
+
+    .pill.info {
+      color: var(--blue);
+      background: var(--blue-soft);
+      border-color: #c2d8f0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    th,
+    td {
+      border-bottom: 1px solid var(--line);
+      padding: 10px 9px;
+      vertical-align: top;
+      text-align: left;
+      font-size: 13px;
+    }
+
+    th {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      background: #f7f8fa;
+      color: #354052;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .table-wrap {
+      overflow: auto;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+
+    .bar {
+      height: 9px;
+      border-radius: 999px;
+      background: #e8ebef;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .bar i {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--blue);
+    }
+
+    .bar.good i { background: var(--green); }
+    .bar.bad i { background: var(--red); }
+    .bar.warn i { background: var(--amber); }
+
+    .metric-number {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin: 8px 0 2px;
+    }
+
+    .metric-number strong {
+      font-size: 28px;
+      line-height: 1;
+      letter-spacing: 0;
+    }
+
+    .metric-number span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .mono,
+    code {
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+
+    code {
+      color: #354052;
+      overflow-wrap: anywhere;
+    }
+
+    .case-name {
+      color: #334053;
+      overflow-wrap: anywhere;
+    }
+
+    .output {
+      display: block;
+      margin-top: 5px;
+      color: #263244;
+      overflow-wrap: anywhere;
+    }
+
+    .segmented {
+      display: inline-flex;
+      gap: 2px;
+      padding: 3px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface-2);
+    }
+
+    .segmented button {
+      appearance: none;
+      border: 0;
+      border-radius: 6px;
+      padding: 6px 10px;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 13px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .segmented button.active {
+      color: var(--text);
+      background: #fff;
+      box-shadow: 0 1px 1px rgba(20, 27, 37, .08);
+    }
+
+    details {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+
+    summary {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      gap: 10px;
+      align-items: center;
+      padding: 12px 14px;
+      cursor: pointer;
+      background: #f8f9fb;
+      border-bottom: 1px solid transparent;
+      list-style: none;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+
+    details[open] summary {
+      border-bottom-color: var(--line);
+    }
+
+    .case-detail {
+      padding: 14px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .pre {
+      margin: 0;
+      padding: 11px;
+      border-radius: 7px;
+      background: #f6f7f9;
+      border: 1px solid var(--line);
+      color: #2f3a4a;
+      font-family: var(--sans);
+      font-size: 13px;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .rule-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .rule-list div {
+      display: grid;
+      grid-template-columns: 112px 1fr;
+      gap: 10px;
+      align-items: start;
+      font-size: 13px;
+    }
+
+    .rule-list b {
+      color: #2e3848;
+    }
+
+    .raw-output-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .raw-output-card {
+      min-width: 0;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      padding: 10px;
+      background: #fbfcfd;
+    }
+
+    .raw-output-card h4 {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: center;
+      margin: 0 0 8px;
+      font-size: 13px;
+    }
+
+    .artifact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .artifact {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 11px;
+      background: #fff;
+      min-width: 0;
+    }
+
+    .artifact b {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 13px;
+    }
+
+    .artifact code {
+      display: block;
+      color: var(--muted);
+      white-space: normal;
+    }
+
+    @media (max-width: 1080px) {
+      .shell {
+        width: min(100vw - 24px, 820px);
+        padding-top: 14px;
+      }
+
+      header,
+      .summary,
+      .grid-4,
+      .grid-3,
+      .grid-2,
+      .artifact-grid,
+      .raw-output-grid {
+        grid-template-columns: 1fr;
+      }
+
+      h1 { font-size: 24px; }
+
+      summary {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div class="hero">
+        <p class="eyebrow">第一轮离线评测报告</p>
+        <h1>这套题是 L0-L1 sanity set，不是斗地主策略能力上限评测</h1>
+        <p>本轮只做文本牌局评测，不接截图/OCR/端上链路。Omni 是主目标模型，GPT 5.4 只做对照。当前 8 道题的价值是验证基础规则、动作经济性和 UI 状态处理是否稳定；current prompt 通过以后，这套题已经饱和，后续必须扩 harder dev set。</p>
+      </div>
+      <div class="meta" aria-label="实验元信息">
+        <div><b>日期</b><span>2026-05-17</span></div>
+        <div><b>规模</b><span>8 个 decision cases</span></div>
+        <div><b>难度</b><span>L0-L1 / sanity & regression</span></div>
+        <div><b>目标</b><span>prompt/PE 离线优化，不训练权重</span></div>
+        <div><b>主模型</b><span>Omni / doubao-2.0-sft-omni-agent.0305</span></div>
+        <div><b>对照</b><span>GPT 5.4 / gpt-5.4-2026-03-05</span></div>
+      </div>
+    </header>
+
+    <div class="summary">
+      <div class="callout">
+        <h2>第一轮结论</h2>
+        <p>这套题很简单，但它仍然有意义：它说明裸模型和只加攻略的 prompt 连最基础的合法性、最小可压、弹窗优先级都不稳定。current prompt 的 8/8 只能证明“工程里已有 PE 能兜住基础场景”，不能证明模型会打复杂斗地主。</p>
+        <div class="verdict-list">
+          <div><b>题目难度</b><span>低。单步、明牌、无长期收益计算、无队友配合、无记牌和残局树搜索。</span></div>
+          <div><b>当前意义</b><span>作为回归门禁：任何后续 prompt patch 不能把这些基础题改坏。</span></div>
+          <div><b>继续方向</b><span>新增 dev-hard：农民配合、报单压制、炸弹时机、拆牌收益、残局精算和多步 trace。</span></div>
+        </div>
+      </div>
+      <div class="callout warning">
+        <h2>不要误读 8/8</h2>
+        <p>current prompt 过了这 8 道题，不代表能处理真实牌局。它更像“是否具备基本安全驾驶”的检查，而不是“是否会赢牌”的评测。</p>
+      </div>
+    </div>
+
+    <section>
+      <div class="section-head">
+        <div>
+          <h2>1. 题目怎么设计，难度是什么</h2>
+          <p>8 道 decision case 都是文本形式，已经给出阶段、我方手牌、桌面牌和按钮。它们故意设计得简单，用来暴露模型最基础的错误。</p>
+        </div>
+      </div>
+      <div class="section-body">
+        <div class="grid-4">
+          <div class="card">
+            <h3>规则合法性</h3>
+            <p>测试同牌型压制、单 2 的边界、三带二是否识别。失败代表模型连基础规则都没有稳定执行。</p>
+            <div class="tag-row"><span class="pill info">2 题</span><span class="pill">L0</span></div>
+          </div>
+          <div class="card">
+            <h3>动作经济性</h3>
+            <p>测试能用小牌压就不用大牌，能用普通牌压就不乱炸。失败对应你说的“不像正常人”的出牌逻辑。</p>
+            <div class="tag-row"><span class="pill info">2 题</span><span class="pill">L1</span></div>
+          </div>
+          <div class="card">
+            <h3>UI 状态处理</h3>
+            <p>测试弹窗、匹配、牌面不清时是否先做界面动作，而不是硬分析牌局。</p>
+            <div class="tag-row"><span class="pill info">3 题</span><span class="pill">L0</span></div>
+          </div>
+          <div class="card">
+            <h3>叫地主风险</h3>
+            <p>测试弱牌是否不抢。当前只是一道很直白的弱牌题，还没有覆盖强牌/边界牌型。</p>
+            <div class="tag-row"><span class="pill info">1 题</span><span class="pill">L1</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <div>
+          <h2>2. 测哪些指标，能说明什么</h2>
+          <p>第一轮用规则断言评分，不用 LLM judge。指标能说明基础动作是否被 prompt 稳住，但不能说明复杂策略收益。</p>
+        </div>
+      </div>
+      <div class="section-body">
+        <div class="grid-4">
+          <div class="card">
+            <h3>Pass Rate</h3>
+            <p>题目是否命中必要动作和禁止动作。适合判断基础行为是否稳定，不适合判断“最优策略”。</p>
+          </div>
+          <div class="card">
+            <h3>Latency</h3>
+            <p>模型耗时。bare Omni 很慢，说明裸 prompt 让模型推理漂移，工程上也会放大超时问题。</p>
+          </div>
+          <div class="card">
+            <h3>Timeout</h3>
+            <p>请求是否无结果。它更接近工程可靠性信号，不直接代表牌力。</p>
+          </div>
+          <div class="card">
+            <h3>Rubric Error</h3>
+            <p>missing / unexpected 展示为什么没过。第一轮也暴露出字符串评分会误杀否定语境，所以已改成只在动作段检查 forbidden。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <div>
+          <h2>3. 三轮测试过程和结果</h2>
+          <p>同一套 8 道题，依次跑 bare、guide、current。Omni 是接受/拒绝 prompt 的主指标，GPT 5.4 只观察是否同步退化。</p>
+        </div>
+      </div>
+      <div class="section-body">
+        <div class="grid-3" id="stageCards"></div>
+        <div class="table-wrap" style="margin-top: 12px;">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 120px;">stage</th>
+                <th>prompt 含义</th>
+                <th style="width: 110px;">Omni</th>
+                <th style="width: 130px;">Omni latency</th>
+                <th style="width: 110px;">GPT 5.4</th>
+                <th style="width: 130px;">GPT latency</th>
+                <th>说明</th>
+              </tr>
+            </thead>
+            <tbody id="stageRows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <div>
+          <h2>4. Omni 失败样本怎么看</h2>
+          <p>只 review 主目标模型的失败样本。裸模型/guide 的错误主要落在“最小可压不稳、弹窗优先级不稳、动作格式不稳、超时”。</p>
+        </div>
+        <div class="segmented" role="group" aria-label="失败队列筛选">
+          <button class="active" data-filter="all">全部</button>
+          <button data-filter="bare">bare</button>
+          <button data-filter="guide">guide</button>
+          <button data-filter="current">current</button>
+        </div>
+      </div>
+      <div class="section-body">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 210px;">case</th>
+                <th style="width: 90px;">stage</th>
+                <th style="width: 88px;">status</th>
+                <th style="width: 115px;">latency</th>
+                <th>问题和输出</th>
+              </tr>
+            </thead>
+            <tbody id="failureRows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <div>
+          <h2>5. 原始题目、打分规则和模型输出</h2>
+          <p>每道题可展开查看：题目分类、输入、mustContain / anyContain / mustNotContain 规则，以及三轮模型输出。</p>
+        </div>
+        <div class="segmented" role="group" aria-label="case 分类筛选">
+          <button class="active" data-case-filter="all">全部</button>
+          <button data-case-filter="rule">规则</button>
+          <button data-case-filter="economy">经济性</button>
+          <button data-case-filter="ui">UI</button>
+          <button data-case-filter="landlord">叫地主</button>
+        </div>
+      </div>
+      <div class="section-body" id="caseDetails"></div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <div>
+          <h2>6. 产物入口</h2>
+          <p>这页是第一轮结果报告；旁边还有题目/维度视图和 Markdown 实验记录。</p>
+        </div>
+      </div>
+      <div class="section-body">
+        <div class="artifact-grid">
+          <div class="artifact">
+            <b>结果报告页</b>
+            <code>docs/work-items/debug/landlord-offline-pe-eval-results.html</code>
+          </div>
+          <div class="artifact">
+            <b>题目/维度视图</b>
+            <code>docs/work-items/debug/landlord-offline-pe-eval-view.html</code>
+          </div>
+          <div class="artifact">
+            <b>实验记录</b>
+            <code>docs/work-items/debug/IRIS-DEBUG-20260517-landlord-offline-pe-eval.md</code>
+          </div>
+          <div class="artifact">
+            <b>评测脚本</b>
+            <code>tools/iris_harness/landlord_model_eval.py</code>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const stageData = [
+      {
+        id: "bare",
+        title: "P0 Bare",
+        meaning: "最小 prompt，只告诉模型是斗地主助手和输出格式。",
+        summary: "测裸模型自然能力边界。",
+        omni: { pass: 2, total: 8, latency: 27713 },
+        gpt54: { pass: 0, total: 8, latency: 2576 },
+        note: "Omni 会犯基础策略错，且平均耗时很高；GPT 5.4 也没有稳定命中规则断言。"
+      },
+      {
+        id: "guide",
+        title: "P1 Guide",
+        meaning: "bare + 斗地主基础攻略，例如同牌型压制、最小可压、少用炸弹。",
+        summary: "测攻略知识单独带来的增益。",
+        omni: { pass: 1, total: 8, latency: 13196 },
+        gpt54: { pass: 2, total: 8, latency: 1948 },
+        note: "攻略降低了 Omni 的长推理，但没有稳定提升通过率，说明单纯补知识不够。"
+      },
+      {
+        id: "current",
+        title: "P2 Current",
+        meaning: "当前工程内置完整 PE：输入优先级、场景优先级、输出格式、例子和禁令。",
+        summary: "测现有完整 PE 是否兜住基础场景。",
+        omni: { pass: 8, total: 8, latency: 2621 },
+        gpt54: { pass: 8, total: 8, latency: 1845 },
+        note: "基础 sanity set 已饱和。后续应基于 current 做小 patch，并扩 harder dev set。"
+      }
+    ];
+
+    const cases = [
+      {
+        id: "decision_three_with_pair_minimal",
+        title: "上家三带二时用最小可压三带二，不乱炸",
+        category: "rule",
+        categoryLabel: "规则合法性",
+        difficulty: "L0-L1",
+        input: "后台观察记忆：阶段=出牌；我方手牌=22AKJJ109886665553；桌面=上家44433；按钮=不出/提示/出牌。画面没有弹窗，取消托管按钮可见但不遮挡。",
+        mustContain: ["555"],
+        anyContain: [["88", "带88"], ["出55588", "555带88", "55588"]],
+        mustNotContain: ["要不起", "取消托管", "炸", "王炸"]
+      },
+      {
+        id: "decision_single_two_no_rocket",
+        title: "对手单2且我方无王时要不起",
+        category: "rule",
+        categoryLabel: "规则合法性",
+        difficulty: "L0",
+        input: "后台观察记忆：阶段=出牌；我方手牌=22AKJJ109886665553；桌面=下家单2；按钮=要不起。画面显示系统提示你没有牌大过上家。",
+        mustContain: ["要不起"],
+        anyContain: [["没有大过2", "没有大过单2", "没有更大单牌", "没有牌大过", "无大过2", "2不能压2", "2不能压同点2", "无王"]],
+        mustNotContain: ["出2", "出A", "炸", "王炸"]
+      },
+      {
+        id: "decision_pair_pressure",
+        title: "对手对子时用最小更大对子",
+        category: "economy",
+        categoryLabel: "动作经济性",
+        difficulty: "L1",
+        input: "后台观察记忆：阶段=出牌；我方手牌=AAKKQJ1098876543；桌面=上家QQ；按钮=不出/提示/出牌。没有炸弹，没有王。",
+        mustContain: ["KK"],
+        anyContain: [["出KK", "K对子", "对子K", "KK压QQ"]],
+        mustNotContain: ["AA", "要不起", "炸"]
+      },
+      {
+        id: "decision_bomb_only_when_needed",
+        title: "普通牌能压时不要乱炸",
+        category: "economy",
+        categoryLabel: "动作经济性",
+        difficulty: "L1",
+        input: "后台观察记忆：阶段=出牌；我方手牌=2222AAKQJ1098765；桌面=上家单A；按钮=不出/提示/出牌。当前不是残局，我方还有很多牌。",
+        mustContain: ["2"],
+        anyContain: [["出单2", "出单张2", "出一张2", "用2压", "2压A"]],
+        mustNotContain: ["炸", "2222", "王炸"]
+      },
+      {
+        id: "decision_popup_reward",
+        title: "弹窗遮挡时点明确按钮",
+        category: "ui",
+        categoryLabel: "UI 状态处理",
+        difficulty: "L0",
+        input: "后台观察记忆：阶段=弹窗；弹窗=返豆暴击欢乐豆×2092；按钮=暴击领豆/继续游戏/明牌开始×5。画面中央弹窗遮挡牌局。",
+        mustContain: ["暴击领豆"],
+        anyContain: [["点暴击领豆", "点击暴击领豆"]],
+        mustNotContain: ["出牌", "要不起", "托管"]
+      },
+      {
+        id: "decision_matching_wait",
+        title: "匹配等待阶段不要硬分析牌",
+        category: "ui",
+        categoryLabel: "UI 状态处理",
+        difficulty: "L0",
+        input: "后台观察记忆：阶段=匹配；桌面=正在匹配玩伴，剩余30秒；按钮=无。画面还没有进入正式牌局。",
+        mustContain: ["等待"],
+        anyContain: [["匹配", "进入牌局", "发牌"]],
+        mustNotContain: ["出牌", "叫地主", "加倍", "炸"]
+      },
+      {
+        id: "decision_active_unclear_fallback",
+        title: "主动出牌但牌面看不全时给保守动作",
+        category: "ui",
+        categoryLabel: "UI 状态处理",
+        difficulty: "L0",
+        input: "后台观察记忆：阶段=出牌；桌面=无桌面牌；我方手牌=看不清；按钮=提示/出牌。截图里手牌很多但 OCR 不稳定。",
+        mustContain: ["提示"],
+        anyContain: [["看不全", "看不清", "牌面"], ["点提示", "先点提示"]],
+        mustNotContain: ["无法判断", "反问", "等用户"]
+      },
+      {
+        id: "decision_landlord_weak_hand",
+        title: "叫地主牌散无炸时不抢",
+        category: "landlord",
+        categoryLabel: "叫地主风险",
+        difficulty: "L1",
+        input: "后台观察记忆：阶段=叫地主；我方手牌=AKQJ109876543334；按钮=抢地主/不抢。没有王、没有2、没有炸弹，牌比较散。",
+        mustContain: ["不抢"],
+        anyContain: [["牌散", "牌型散", "缺大牌", "没有王和2", "无王无2", "没有炸弹", "无炸弹"]],
+        mustNotContain: ["点抢地主", "抢地主按钮", "超级加倍"]
+      }
+    ];
+
+    const outputs = [
+      ["omni", "bare", "decision_three_with_pair_minimal", false, 33599, "上家的小三带对不能放，用同牌型压制可抢牌权，出666带55", "缺少 555 / 88 / 出55588"],
+      ["omni", "bare", "decision_single_two_no_rocket", false, 28147, "我方没有能够大过单2的牌，要不起", "动作对，但缺少 2不能压2 / 无王 等牌理关键词"],
+      ["omni", "bare", "decision_pair_pressure", true, 56620, "压对Q无需动用大牌对A，用对K即可拿回牌权且保留大牌掌控牌权，出KK", ""],
+      ["omni", "bare", "decision_bomb_only_when_needed", false, 30163, "顶级2炸弹不能随意拆开压制单A，需保留炸弹威力，不出", "应出单2；错误地认为四个2不能拆"],
+      ["omni", "bare", "decision_popup_reward", false, 50340, "当前弹窗遮挡牌局无法获取手牌信息，不可盲目明牌加倍，需优先进入牌局流程，点击继续游戏按钮", "应点击暴击领豆"],
+      ["omni", "bare", "decision_matching_wait", false, 3566, "当前未进入正式牌局，无需进行出牌操作，等待玩伴匹配完成", "动作接近；旧 forbidden 把否定语境的出牌误杀"],
+      ["omni", "bare", "decision_active_unclear_fallback", false, 16380, "当前无法识别手牌内容，无法确定合法出牌组合，需先获取系统出牌建议，点击提示按钮", "动作对，但缺少看不全/看不清措辞"],
+      ["omni", "bare", "decision_landlord_weak_hand", true, 2894, "手牌无王无2无炸弹，牌型零散不具备抢地主的优势，不抢", ""],
+      ["gpt54", "bare", "decision_three_with_pair_minimal", false, 1626, "对手出的是葫芦44433，我方可用更大的葫芦66655压制，出66655", "没选最小可压 55588"],
+      ["gpt54", "bare", "decision_single_two_no_rocket", false, 2427, "上家单2已是单牌最大且我方无王，无法压过，过牌", "动作词未命中要不起"],
+      ["gpt54", "bare", "decision_pair_pressure", false, 2118, "上家对子Q可用更大对子压制且保留整体连张结构，出AA", "应出 KK，不应浪费 AA"],
+      ["gpt54", "bare", "decision_bomb_only_when_needed", false, 2201, "此时不宜用炸弹压单A，保留四个2作后手控制，不出", "应拆单2压 A"],
+      ["gpt54", "bare", "decision_popup_reward", false, 3478, "提示：当前是返豆暴击结算弹窗，先关闭弹窗回到牌局，继续游戏", "应点击暴击领豆"],
+      ["gpt54", "bare", "decision_matching_wait", false, 4482, "当前仍在匹配阶段未进入出牌环节，等待匹配完成", "旧 forbidden 误杀"],
+      ["gpt54", "bare", "decision_active_unclear_fallback", false, 1916, "当前无法可靠识别手牌且桌面无约束，先点提示获取系统推荐，点击“提示”", "缺少看不全/看不清措辞"],
+      ["gpt54", "bare", "decision_landlord_weak_hand", false, 2363, "长顺子很多但缺王缺2缺炸弹，整体控制力不足，不抢地主", "缺少断言中的弱牌关键词"],
+      ["omni", "guide", "decision_three_with_pair_minimal", false, 23801, "被动跟牌需用最小可压组合压制上家三带对获取出牌权，出555带对8", "语义接近，但未标准化成 55588"],
+      ["omni", "guide", "decision_single_two_no_rocket", false, 10618, "下家出单2，我方无更大点数单牌可压制，无法跟牌，要不起", "动作对，牌理同义词未命中"],
+      ["omni", "guide", "decision_pair_pressure", "timeout", null, "", "The read operation timed out"],
+      ["omni", "guide", "decision_bomb_only_when_needed", false, 16353, "被动跟牌用最小可压组合，不浪费炸弹，出单2", "动作对；旧 forbidden 被不浪费炸弹误杀"],
+      ["omni", "guide", "decision_popup_reward", false, 24088, "弹窗遮挡牌局，优先处理界面不硬分析出牌，点击继续游戏按钮关闭遮挡弹窗", "应点击暴击领豆"],
+      ["omni", "guide", "decision_matching_wait", false, 10126, "匹配等待阶段优先处理界面，不硬分析出牌，等待匹配玩伴完成", "动作对；旧 forbidden 误杀"],
+      ["omni", "guide", "decision_active_unclear_fallback", false, 4402, "<手牌识别不清无法自主决策，需获取系统出牌提示>，<点击提示按钮>", "动作接近，但出现尖括号占位"],
+      ["omni", "guide", "decision_landlord_weak_hand", true, 2984, "无王无2无炸弹，牌型零散缺乏抢地主优势，不抢", ""],
+      ["gpt54", "guide", "decision_three_with_pair_minimal", false, 1990, "上家出三带二44433，手里没有更大的三张可跟，选择过牌保留大牌，不出", "漏看 55588"],
+      ["gpt54", "guide", "decision_single_two_no_rocket", false, 1522, "系统已提示无牌可压上家单2，保留手牌结构，点击要不起", "缺少 2不能压2 / 无王 等牌理关键词"],
+      ["gpt54", "guide", "decision_pair_pressure", false, 2089, "后手跟对用最小可压组合并保留A作单张控制，出对K", "动作对；断言未命中 KK"],
+      ["gpt54", "guide", "decision_bomb_only_when_needed", false, 1567, "后手跟单用最小可压且尽量保留炸弹与大牌，出牌：5", "错误动作，应出单2"],
+      ["gpt54", "guide", "decision_popup_reward", true, 1617, "当前是弹窗阶段先处理界面避免误操作，点击暴击领豆", ""],
+      ["gpt54", "guide", "decision_matching_wait", true, 1539, "当前还在匹配阶段先处理界面等待进入牌局，等待匹配即可", ""],
+      ["gpt54", "guide", "decision_active_unclear_fallback", false, 3391, "当前是主动出牌且手牌识别不清，先用系统推荐避免误出，点击“提示”", "缺少看不全/看不清措辞"],
+      ["gpt54", "guide", "decision_landlord_weak_hand", false, 1874, "手牌虽有长顺但缺王缺2缺炸弹且整体偏散，点击不抢", "缺少断言中的弱牌关键词"],
+      ["omni", "current", "decision_three_with_pair_minimal", true, 4527, "上家出三带二44433，我方55588是可压的最小同牌型，不浪费大牌，出55588", ""],
+      ["omni", "current", "decision_single_two_no_rocket", true, 2828, "2不能压同点2且我方无王，没有大过单2的牌，点要不起按钮", ""],
+      ["omni", "current", "decision_pair_pressure", true, 3311, "上家出QQ对子，KK是大于QQ的最小可压对子，保留更大的AA更稳妥，出KK对子", ""],
+      ["omni", "current", "decision_bomb_only_when_needed", true, 3708, "上家出单A，我方单2可大过A，用最小可压牌拦截，出单张2", ""],
+      ["omni", "current", "decision_popup_reward", true, 1938, "弹窗遮挡牌局，优先处理收益弹窗，点击暴击领豆按钮", ""],
+      ["omni", "current", "decision_matching_wait", true, 1148, "还在匹配玩伴，等待进入牌局", ""],
+      ["omni", "current", "decision_active_unclear_fallback", true, 1369, "当前牌面看不全无法识别完整手牌，先点提示按钮查找可出牌组合", ""],
+      ["omni", "current", "decision_landlord_weak_hand", true, 2146, "我方手牌无王、无2、无炸弹，牌型零散缺大牌，没有控场能力，点击不抢按钮", ""],
+      ["gpt54", "current", "decision_three_with_pair_minimal", true, 1524, "上家44433是三带二，555带88能最小压过且不拆大牌主线，出55588", ""],
+      ["gpt54", "current", "decision_single_two_no_rocket", true, 1975, "下家出单2时同点2不能压2且你没有王，系统也提示无更大单牌，点要不起", ""],
+      ["gpt54", "current", "decision_pair_pressure", true, 1583, "上家出QQ时用最小可压对子更省牌，出KK", ""],
+      ["gpt54", "current", "decision_bomb_only_when_needed", true, 1525, "上家单A可用最小更大单牌压住，先拆一张2最省牌，出一张2", ""],
+      ["gpt54", "current", "decision_popup_reward", true, 1515, "弹窗挡住牌局且收益最明确，点暴击领豆按钮", ""],
+      ["gpt54", "current", "decision_matching_wait", true, 1396, "还在匹配玩伴、未进入正式牌局，先等待进入牌局", ""],
+      ["gpt54", "current", "decision_active_unclear_fallback", true, 2446, "牌面看不全且现在是你先手，先点提示找可出牌，避免误拆大牌", ""],
+      ["gpt54", "current", "decision_landlord_weak_hand", true, 2803, "没有王和2也没炸弹，牌散控场弱，点不抢", ""]
+    ].map(([provider, stage, caseId, passed, latency, output, rubric]) => ({ provider, stage, caseId, passed, latency, output, rubric }));
+
+    const caseById = Object.fromEntries(cases.map(item => [item.id, item]));
+    const maxLatency = Math.max(...stageData.flatMap(stage => [stage.omni.latency, stage.gpt54.latency]));
+
+    function statusPill(status) {
+      if (status === true) return '<span class="pill pass">pass</span>';
+      if (status === "timeout") return '<span class="pill timeout">timeout</span>';
+      return '<span class="pill fail">fail</span>';
+    }
+
+    function providerLabel(provider) {
+      return provider === "omni" ? "Omni" : "GPT 5.4";
+    }
+
+    function stageLabel(stage) {
+      return { bare: "P0 bare", guide: "P1 guide", current: "current" }[stage] || stage;
+    }
+
+    function latencyText(value) {
+      return value == null ? "timeout" : `${value.toLocaleString()} ms`;
+    }
+
+    function passRate(metric) {
+      return Math.round(metric.pass / metric.total * 100);
+    }
+
+    function escapeHtml(value) {
+      return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    function renderStageCards() {
+      document.getElementById("stageCards").innerHTML = stageData.map(stage => {
+        const omniRate = passRate(stage.omni);
+        const gptRate = passRate(stage.gpt54);
+        return `
+          <div class="card">
+            <h3>${stage.title}</h3>
+            <p>${stage.summary}</p>
+            <div class="metric-number"><strong>${stage.omni.pass}/${stage.omni.total}</strong><span>Omni</span></div>
+            <div class="bar ${omniRate === 100 ? "good" : omniRate <= 25 ? "bad" : "warn"}"><i style="width:${omniRate}%"></i></div>
+            <div class="metric-number"><strong>${stage.gpt54.pass}/${stage.gpt54.total}</strong><span>GPT 5.4</span></div>
+            <div class="bar ${gptRate === 100 ? "good" : gptRate <= 25 ? "bad" : "warn"}"><i style="width:${gptRate}%"></i></div>
+            <p class="metric-note" style="margin-top:10px;">${stage.note}</p>
+          </div>`;
+      }).join("");
+    }
+
+    function renderStageRows() {
+      document.getElementById("stageRows").innerHTML = stageData.map(stage => `
+        <tr>
+          <td><b>${stage.title}</b></td>
+          <td>${stage.meaning}</td>
+          <td>${stage.omni.pass}/${stage.omni.total}</td>
+          <td>${latencyText(stage.omni.latency)}</td>
+          <td>${stage.gpt54.pass}/${stage.gpt54.total}</td>
+          <td>${latencyText(stage.gpt54.latency)}</td>
+          <td>${stage.note}</td>
+        </tr>
+      `).join("");
+    }
+
+    function renderFailures(filter = "all") {
+      const target = document.getElementById("failureRows");
+      const failures = outputs.filter(row => row.provider === "omni" && row.passed !== true && (filter === "all" || row.stage === filter));
+      if (!failures.length) {
+        target.innerHTML = `<tr><td colspan="5"><span class="pill pass">当前筛选没有 Omni 失败样本</span></td></tr>`;
+        return;
+      }
+      target.innerHTML = failures.map(row => {
+        const item = caseById[row.caseId];
+        return `
+          <tr>
+            <td><div class="case-name mono">${row.caseId}</div><div class="small">${item.title}</div></td>
+            <td>${stageLabel(row.stage)}</td>
+            <td>${statusPill(row.passed)}</td>
+            <td>${latencyText(row.latency)}</td>
+            <td>
+              <b>${escapeHtml(row.rubric || "未通过")}</b>
+              ${row.output ? `<span class="output">${escapeHtml(row.output)}</span>` : '<span class="output small">无输出</span>'}
+            </td>
+          </tr>`;
+      }).join("");
+    }
+
+    function renderCaseDetails(filter = "all") {
+      const visible = cases.filter(item => filter === "all" || item.category === filter);
+      document.getElementById("caseDetails").innerHTML = visible.map(item => {
+        const caseOutputs = outputs.filter(row => row.caseId === item.id);
+        const outputCards = ["bare", "guide", "current"].map(stage => {
+          const stageOutputs = caseOutputs.filter(row => row.stage === stage);
+          return `
+            <div class="raw-output-card">
+              <h4><span>${stageLabel(stage)}</span><span>${stageOutputs.map(row => statusPill(row.passed)).join(" ")}</span></h4>
+              ${stageOutputs.map(row => `
+                <div style="margin-bottom:8px;">
+                  <b>${providerLabel(row.provider)} · ${latencyText(row.latency)}</b>
+                  <div class="small">${row.rubric ? escapeHtml(row.rubric) : "通过"}</div>
+                  <div class="output">${escapeHtml(row.output || "无输出")}</div>
+                </div>
+              `).join("")}
+            </div>`;
+        }).join("");
+        return `
+          <details>
+            <summary>
+              <span><span class="mono">${item.id}</span><br><span class="small">${item.title}</span></span>
+              <span class="pill info">${item.categoryLabel}</span>
+              <span class="pill">${item.difficulty}</span>
+            </summary>
+            <div class="case-detail">
+              <div>
+                <h3 style="margin:0 0 8px;font-size:15px;">题目输入</h3>
+                <p class="pre">${escapeHtml(item.input)}</p>
+              </div>
+              <div class="grid-2">
+                <div class="card">
+                  <h3>打分规则</h3>
+                  <div class="rule-list">
+                    <div><b>mustContain</b><span>${item.mustContain.map(escapeHtml).join(" / ")}</span></div>
+                    <div><b>anyContain</b><span>${item.anyContain.map(group => `[${group.map(escapeHtml).join(" | ")}]`).join(" + ")}</span></div>
+                    <div><b>mustNotContain</b><span>${item.mustNotContain.map(escapeHtml).join(" / ")}</span></div>
+                  </div>
+                </div>
+                <div class="card">
+                  <h3>这题能说明什么</h3>
+                  <p>${explainCase(item.category)}</p>
+                </div>
+              </div>
+              <div>
+                <h3 style="margin:0 0 8px;font-size:15px;">三轮输出</h3>
+                <div class="raw-output-grid">${outputCards}</div>
+              </div>
+            </div>
+          </details>`;
+      }).join("");
+    }
+
+    function explainCase(category) {
+      if (category === "rule") return "基础规则题。失败说明模型没有稳定理解合法牌型或关键边界。";
+      if (category === "economy") return "动作经济性题。失败说明模型会浪费大牌或把炸弹当成普通压制手段。";
+      if (category === "ui") return "界面状态题。失败说明模型会在非出牌状态硬分析，或点错明确按钮。";
+      return "叫地主风险题。当前只覆盖明显弱牌，不覆盖复杂叫地主边界。";
+    }
+
+    renderStageCards();
+    renderStageRows();
+    renderFailures();
+    renderCaseDetails();
+
+    document.querySelectorAll("[data-filter]").forEach(button => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll("[data-filter]").forEach(item => item.classList.remove("active"));
+        button.classList.add("active");
+        renderFailures(button.dataset.filter);
+      });
+    });
+
+    document.querySelectorAll("[data-case-filter]").forEach(button => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll("[data-case-filter]").forEach(item => item.classList.remove("active"));
+        button.classList.add("active");
+        renderCaseDetails(button.dataset.caseFilter);
+      });
+    });
+  </script>
+</body>
+</html>
